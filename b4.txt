@@ -1,0 +1,79 @@
+Chọn B
+Chọn B vì
+Phương án B là tốt nhất vì áp dụng đầy đủ các nguyên tắc học kiến thức kỹ thuật nâng cao:
+Level-based Explanation (Giải thích đa cấp độ)
+Giải thích AOP cho cả:
+Người mới bắt đầu bằng ví dụ thực tế (bộ lọc camera, trạm kiểm soát).
+Senior Developer bằng các khái niệm chuyên môn như:
+Aspect
+JoinPoint
+Pointcut
+Advice
+Cross-cutting Concerns
+Giúp hiểu bản chất thay vì chỉ học cú pháp.
+Comparative Analysis (So sánh)
+Yêu cầu so sánh AOP và OOP giúp hiểu:
+OOP	AOP
+Tổ chức nghiệp vụ theo đối tượng	Xử lý chức năng dung chung
+Tập trung Business logic	Tập trung Cross-cutting Concerns
+Quan hệ kế thừa, đóng gói	Chèn hành vi nào nhiều nơi
+
+Nhờ đó dễ xác định khi nào nên dùng AOP.
+Practical Examples (Ví dụ thực tiễn)
+Yêu cầu tạo ví dụ Spring Boot:
+@Aspect
+@Before
+@After
+và tự động log cho toàn bộ Service.
+Đây chính là bài toán thực tế của dự án.
+Loại trừ các phương án còn lại
+Phương án A
+Prompt:
+"Giải thích Spring AOP là gì và viết cho tôi một ví dụ ghi log bằng Spring AOP."
+Nhược điểm
+Quá ngắn.
+Không yêu cầu giải thích theo nhiều cấp độ.
+Không có so sánh với OOP.
+Dễ dẫn tới câu trả lời hời hợt.
+Phương án C
+Prompt:
+"Hãy viết một class Aspect trong Spring Boot để ghi log khi chạy ứng dụng."
+Nhược điểm
+Tập trung viết code ngay.
+Không giúp hiểu bản chất AOP.
+Không giải thích các khái niệm Aspect, Pointcut, Advice.
+Người học có thể copy code nhưng không biết vì sao nó hoạt động.
+Ví dụ Aspect ghi log trong Spring Boot
+import lombok.extern.slf4j.Slf4j;
+import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.annotation.After;
+import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.Before;
+import org.springframework.stereotype.Component;
+
+@Aspect
+@Component
+@Slf4j
+public class LoggingAspect {
+    @Before("execution(* com.example.service.*.*(..))")
+    public void beforeMethod(JoinPoint joinPoint) {
+        log.info("Start method: {}",
+                joinPoint.getSignature().getName());
+    }
+    @After("execution(* com.example.service.*.*(..))")
+    public void afterMethod(JoinPoint joinPoint) {
+        log.info("End method: {}",
+                joinPoint.getSignature().getName());
+    }
+}
+Giải thích ngắn gọn
+@Aspect
+Đánh dấu đây là lớp AOP.
+@Before
+Chạy trước khi method trong Service được gọi.
+@After
+Chạy sau khi method kết thúc.
+execution(* com.example.service.*.*(..))
+Pointcut xác định tất cả method trong package service.
+JoinPoint
+Chứa thông tin method đang được thực thi.
